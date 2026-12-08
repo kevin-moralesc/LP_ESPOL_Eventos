@@ -1,19 +1,42 @@
 # Autor: Kenny Chung
 # Repositorio del módulo de eventos: acceso a datos (SQL).
-#
-# INSTRUCCIONES (Kenny): borra estos comentarios cuando termines.
-#   - Guíate por repositorios/inscripciones.py de Kevin: cada función recibe
-#     un cursor abierto por el servicio y solo ejecuta SQL (no valida reglas
-#     ni abre conexiones).
-#   - Funciones que necesitas:
-#       insertar_evento(cur, titulo, descripcion, categoria, fecha, hora,
-#                       lugar, cupo_maximo)
-#           Guarda cupos_disponibles = cupo_maximo (si no, nadie podrá
-#           inscribirse). Devuelve cur.lastrowid.
-#       listar_proximos(cur, categoria=None)
-#           Solo eventos que aún no se realizan (TIMESTAMP(fecha, hora) > NOW()),
-#           ordenados por fecha y hora, con filtro opcional por categoría.
-#           Usa DATE_FORMAT / TIME_FORMAT para que fecha y hora salgan como
-#           texto en el JSON. Incluye cupo_maximo y cupos_disponibles.
+# Recibe un cursor abierto por el servicio; no abre conexiones ni valida reglas.
 
-# Escribe tu código aquí.
+
+def insertar_evento(cur, titulo, descripcion, categoria, fecha, hora, lugar, cupo_maximo):
+    # Al crear el evento, cupos_disponibles empieza igual a cupo_maximo.
+    cur.execute(
+        """
+        INSERT INTO eventos
+            (titulo, descripcion, categoria, fecha, hora, lugar,
+             cupo_maximo, cupos_disponibles)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        """,
+        (titulo, descripcion, categoria, fecha, hora, lugar, cupo_maximo, cupo_maximo),
+    )
+    return cur.lastrowid
+
+
+def listar_proximos(cur, categoria=None):
+    # Solo los eventos que todavía no se realizan, del más cercano al más lejano.
+    sql = """
+        SELECT id,
+               titulo,
+               descripcion,
+               categoria,
+               DATE_FORMAT(fecha, '%Y-%m-%d') AS fecha,
+               TIME_FORMAT(hora, '%H:%i') AS hora,
+               lugar,
+               cupo_maximo,
+               cupos_disponibles
+        FROM eventos
+        WHERE TIMESTAMP(fecha, hora) > NOW()
+    """
+    parametros = []
+    if categoria is not None:
+        sql += " AND categoria = %s"
+        parametros.append(categoria)
+    sql += " ORDER BY fecha, hora"
+
+    cur.execute(sql, tuple(parametros))
+    return cur.fetchall()

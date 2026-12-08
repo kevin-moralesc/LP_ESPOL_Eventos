@@ -45,6 +45,8 @@ def main():
         cur = cnx.cursor()
         cur.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME} CHARACTER SET utf8mb4")
         cur.execute("CREATE USER IF NOT EXISTS %s@'localhost' IDENTIFIED BY %s", (usuario, clave))
+        # Si el usuario ya existía, se actualiza su clave para que coincida con DB_PASSWORD.
+        cur.execute("ALTER USER %s@'localhost' IDENTIFIED BY %s", (usuario, clave))
         cur.execute(f"GRANT ALL PRIVILEGES ON {DB_NAME}.* TO %s@'localhost'", (usuario,))
         cnx.commit()
     finally:
