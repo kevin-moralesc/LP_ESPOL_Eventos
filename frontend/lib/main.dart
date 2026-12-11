@@ -21,6 +21,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'repositorios/eventos_repositorio.dart';
 import 'vistas/mis_inscripciones_vista.dart';
 import 'vistas/proximos_eventos_vista.dart';
 import 'vistas/reporte_vista.dart';
@@ -60,16 +61,20 @@ class PantallaInicio extends StatefulWidget {
 class _PantallaInicioState extends State<PantallaInicio> {
   int _pestana = 0;
 
+  // Repositorios compartidos: una sola instancia para que todas las pantallas
+  // vean los mismos datos (por ejemplo, un evento recién creado).
+  final _eventosRepositorio = EventosRepositorio();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       // IndexedStack conserva el estado de cada pestaña al cambiar de una a otra.
       body: IndexedStack(
         index: _pestana,
-        children: const [
-          ProximosEventosVista(), // Kenny
-          MisInscripcionesVista(), // Kevin
-          ReporteVista(), // Miguel
+        children: [
+          ProximosEventosVista(repositorio: _eventosRepositorio), // Kenny
+          const MisInscripcionesVista(), // Kevin
+          const ReporteVista(), // Miguel
         ],
       ),
       bottomNavigationBar: NavigationBar(
