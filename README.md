@@ -10,6 +10,7 @@ Proyecto de Lenguajes de Programación, ESPOL, término 2026-II.
 - Python 3.12 o superior
 - MySQL Server (cada integrante usa su MySQL local)
 - Dependencias del backend: `pip install -r backend/requirements.txt` (FastAPI, Uvicorn y mysql-connector-python)
+- Flutter SDK, canal stable (incluye Dart), para el frontend: [guía de instalación](https://docs.flutter.dev/get-started/install). Para probar en el navegador basta con tener Chrome; `flutter doctor` debe marcar "Chrome - develop for the web" con ✓.
 
 ## Configuración de la base de datos
 
@@ -49,6 +50,19 @@ python -m uvicorn main:app --reload
 ```
 
 El servidor queda en `http://127.0.0.1:8000`. La documentación interactiva, generada automáticamente por FastAPI, está en `http://127.0.0.1:8000/docs`; desde ahí se prueba cada endpoint con **Try it out** y **Execute**.
+
+## Ejecución del frontend
+
+Desde la carpeta `frontend/`:
+
+```
+flutter pub get
+flutter run -d chrome
+```
+
+Se abre la aplicación en Chrome. Con `r` en la terminal se recargan los cambios sin reiniciar. Para ver la app con tamaño de celular (por ejemplo, para las capturas), en Chrome presiona `F12` y luego `Ctrl+Shift+M`, y elige un modelo de teléfono.
+
+En el Avance 2 el frontend trabaja con datos de prueba en memoria (no necesita el backend encendido). En el avance final los repositorios llamarán a la API REST.
 
 ## Avance 1: backend
 
@@ -93,3 +107,9 @@ Respuesta `200`: eventos en los que está inscrito el correo, ordenados por fech
 - `backend/rutas/`: routers (controladores) que reciben la petición HTTP. Un archivo por módulo.
 - `backend/servicios/`: reglas de negocio y validaciones. Un archivo por módulo.
 - `backend/repositorios/`: acceso a datos (SQL). Un archivo por módulo.
+- `frontend/lib/main.dart`: punto de entrada de Flutter; tema, textos en español y barra inferior con una pestaña por módulo.
+- `frontend/lib/comun/`: utilidades compartidas (categorías, validación del correo institucional, formato de fechas).
+- `frontend/lib/modelos/`: clases de datos, equivalentes al JSON de la API. Un archivo por módulo.
+- `frontend/lib/repositorios/`: acceso a los datos (datos de prueba en el Avance 2). Un archivo por módulo.
+- `frontend/lib/viewmodels/`: estado y validaciones de cada pantalla (`ChangeNotifier`). Uno por pantalla.
+- `frontend/lib/vistas/`: pantallas. Una por requerimiento.
