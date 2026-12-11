@@ -98,6 +98,22 @@ GET /inscripciones?correo=kmorales@espol.edu.ec
 
 Respuesta `200`: eventos en los que está inscrito el correo, ordenados por fecha, indicando si cada uno es `próximo` o `realizado`.
 
+## Avance 2: frontend
+
+Cada integrante implementa las pantallas de su módulo en Flutter con el patrón MVVM (vista, ViewModel, repositorio y modelo), siguiendo el prototipo de la propuesta. En este avance los repositorios usan datos de prueba en memoria.
+
+| Módulo | Responsable | Pantalla | Estado |
+|---|---|---|---|
+| Base común | Kenny Chung | Proyecto Flutter, navegación por pestañas y utilidades compartidas | hecho |
+| Eventos | Kenny Chung | Crear evento (formulario con validaciones) | hecho |
+| Eventos | Kenny Chung | Próximos eventos (lista con filtro por categoría y cupos) | hecho |
+| Inscripciones | Kevin Morales | Detalle e inscripción | pendiente |
+| Inscripciones | Kevin Morales | Mis inscripciones | pendiente |
+| Calificaciones | Miguel Medina | Calificar evento | pendiente |
+| Calificaciones | Miguel Medina | Reporte de calificaciones | pendiente |
+
+Las pruebas de los ViewModels se ejecutan desde `frontend/` con `flutter test`.
+
 ## Estructura
 
 - `backend/main.py`: punto de entrada de FastAPI; registra los routers y la configuración de CORS.
