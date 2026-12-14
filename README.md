@@ -107,8 +107,8 @@ Cada integrante implementa las pantallas de su módulo en Flutter con el patrón
 | Base común | Kenny Chung | Proyecto Flutter, navegación por pestañas y utilidades compartidas | hecho |
 | Eventos | Kenny Chung | Crear evento (formulario con validaciones) | hecho |
 | Eventos | Kenny Chung | Próximos eventos (lista con filtro por categoría y cupos) | hecho |
-| Inscripciones | Kevin Morales | Detalle e inscripción | pendiente |
-| Inscripciones | Kevin Morales | Mis inscripciones | pendiente |
+| Inscripciones | Kevin Morales | Detalle e inscripción | hecho |
+| Inscripciones | Kevin Morales | Mis inscripciones | hecho |
 | Calificaciones | Miguel Medina | Calificar evento | pendiente |
 | Calificaciones | Miguel Medina | Reporte de calificaciones | pendiente |
 
