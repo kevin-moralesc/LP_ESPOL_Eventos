@@ -109,8 +109,8 @@ Cada integrante implementa las pantallas de su módulo en Flutter con el patrón
 | Eventos | Kenny Chung | Próximos eventos (lista con filtro por categoría y cupos) | hecho |
 | Inscripciones | Kevin Morales | Detalle e inscripción | hecho |
 | Inscripciones | Kevin Morales | Mis inscripciones | hecho |
-| Calificaciones | Miguel Medina | Calificar evento | pendiente |
-| Calificaciones | Miguel Medina | Reporte de calificaciones | pendiente |
+| Calificaciones | Miguel Medina | Calificar evento | hecho |
+| Calificaciones | Miguel Medina | Reporte de calificaciones | hecho |
 
 Las pruebas de los ViewModels se ejecutan desde `frontend/` con `flutter test`.
 
